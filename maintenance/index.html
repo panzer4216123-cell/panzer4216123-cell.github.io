@@ -102,6 +102,8 @@
     .btn-ti:hover { background: var(--ti-light); border-color: var(--ti-light); }
     .btn-white { background: #fff; border-color: #fff; color: var(--blue); }
     .btn-white:hover { background: var(--stone); border-color: var(--stone); }
+    .btn-line { background: #06c755; border-color: #06c755; color: #fff; }
+    .btn-line:hover { background: #05a847; border-color: #05a847; }
     .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
 
     /* type */
@@ -335,6 +337,7 @@ gtag('js',new Date());gtag('config','AW-854591160');gtag('config','G-MY53ERRNRC'
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.getAttribute('href')||'';
 if(h.indexOf('tel:')===0){gtag('event','conversion',{send_to:PHONE});gtag('event','phone_click',{link_url:h});}
 else if(FR.test(h)){gtag('event','form_click',{link_url:h});}
+else if(/lin\.ee|line\.me/.test(h)){gtag('event','line_click',{link_url:h});}
 else if(/facebook\.com|instagram\.com/.test(h)){gtag('event','social_click',{link_url:h,link_text:(a.innerText||a.getAttribute('aria-label')||'').trim().slice(0,40)});}},true);
 document.addEventListener('submit',function(e){var f=e.target;if(f&&FR.test(f.action||'')){gtag('event','conversion',{send_to:FORM});gtag('event','generate_lead');}},true);})();
 </script>
@@ -384,6 +387,7 @@ document.addEventListener('submit',function(e){var f=e.target;if(f&&FR.test(f.ac
           <div class="actions">
             <a class="btn btn-primary" href="tel:+88673538504">打電話約保養</a>
             <a class="btn btn-ghost" href="tel:0800000362">免付費 0800-000-362</a>
+            <a class="btn btn-line" href="https://lin.ee/pZhwxz3" target="_blank" rel="noopener">LINE 傳照片詢問</a>
           </div>
           <p class="call"><a href="#m-form-sec">不方便講電話？留資料，師傅回電</a></p>
           <p class="call">保養專線<a href="tel:+88673538504">07-353-8504</a></p>
@@ -544,7 +548,7 @@ document.addEventListener('submit',function(e){var f=e.target;if(f&&FR.test(f.ac
         <h2 class="h2">電梯保養，先打給啟揚</h2>
         <p class="body-l">各廠牌家用電梯都可以，高雄、台南、屏東在地師傅到府。</p>
         <p class="cta-phone"><a href="tel:+88673538504">07-353-8504</a></p>
-        <div class="actions"><a class="btn btn-white" href="tel:0800000362">免付費 0800-000-362</a></div>
+        <div class="actions"><a class="btn btn-white" href="tel:0800000362">免付費 0800-000-362</a><a class="btn btn-line" href="https://lin.ee/pZhwxz3" target="_blank" rel="noopener">LINE 傳照片詢問</a></div>
         <p class="body-l" style="margin-top:1.5rem;">想裝新的電梯？<a href="/" style="color:inherit;">看新梯安裝</a></p>
       </div>
     </section>
