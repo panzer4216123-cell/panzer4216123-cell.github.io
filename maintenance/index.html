@@ -492,6 +492,15 @@ document.addEventListener('submit',function(e){var f=e.target;if(f&&FR.test(f.ac
               <label><input type="radio" required name="entry.906323932" value="其他" />其他</label>
             </div>
           </fieldset>
+          <fieldset>
+            <legend>方便接電話的時段</legend>
+            <div class="opts">
+              <label><input type="radio" required name="m-time" value="上午" />上午</label>
+              <label><input type="radio" required name="m-time" value="下午" />下午</label>
+              <label><input type="radio" required name="m-time" value="晚上" />晚上</label>
+              <label><input type="radio" required name="m-time" value="都可以" />都可以</label>
+            </div>
+          </fieldset>
           <input type="hidden" id="m-note" name="entry.2095031739" value="【保養】網站保養表單" />
           <p class="hint">送出前請看<a href="/privacy">隱私權政策</a>：資料只用來聯絡你、安排師傅，不會賣給任何人。</p>
           <div class="actions" style="margin-top:.4rem;">
@@ -505,7 +514,7 @@ document.addEventListener('submit',function(e){var f=e.target;if(f&&FR.test(f.ac
           <p style="margin-top:.8rem;">我們會打電話給你，約師傅到府看電梯。</p>
           <p style="margin-top:.5rem;color:var(--steel);">急著處理可以直接打 <a href="tel:+88673538504">07-353-8504</a>。</p>
         </div>
-        <script>(function(){var f=document.getElementById("m-form"),k=document.getElementById("m-thanks");if(!f||!k)return;f.addEventListener("submit",function(){var b=(document.getElementById("m-brand").value||"").trim(),n=f.querySelector("input[name=m-need]:checked");document.getElementById("m-note").value="【保養】廠牌："+(b||"不知道")+"｜需要："+(n?n.value:"未選")+"｜網站保養表單";var d=0;function show(){if(d)return;d=1;f.hidden=true;k.hidden=false;k.focus();k.scrollIntoView({block:"center"});}document.querySelector("iframe[name=m-sink]").addEventListener("load",show,{once:true});setTimeout(show,2500);});})();</script>
+        <script>(function(){var f=document.getElementById("m-form"),k=document.getElementById("m-thanks");if(!f||!k)return;f.addEventListener("submit",function(){var b=(document.getElementById("m-brand").value||"").trim(),n=f.querySelector("input[name=m-need]:checked"),c=f.querySelector("input[name=m-time]:checked");document.getElementById("m-note").value="【保養】廠牌："+(b||"不知道")+"｜需要："+(n?n.value:"未選")+"｜方便接電話："+(c?c.value:"未選")+"｜網站保養表單";var d=0;function show(){if(d)return;d=1;f.hidden=true;k.hidden=false;k.focus();k.scrollIntoView({block:"center"});}document.querySelector("iframe[name=m-sink]").addEventListener("load",show,{once:true});setTimeout(show,2500);});})();</script>
       </div>
     </section>
 
