@@ -314,7 +314,7 @@
     .mform-wrap { max-width: 40rem; }
     .mform { margin-top: 1.6rem; display: grid; gap: 1.1rem; scroll-margin-top: 90px; }
     .mform label.f { display: block; font-size: 1.0625rem; }
-    .mform input[type=text], .mform input[type=tel] { display: block; width: 100%; margin-top: .35rem; padding: .8rem .9rem; font: inherit; font-size: 1.0625rem; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--white); color: var(--fg); }
+    .mform input[type=text], .mform input[type=tel], .mform select { display: block; width: 100%; margin-top: .35rem; padding: .8rem .9rem; font: inherit; font-size: 1.0625rem; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--white); color: var(--fg); }
     .mform fieldset { border: 0; margin: 0; padding: 0; }
     .mform legend { font-size: 1.0625rem; padding: 0; }
     .mform .opts { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; margin-top: .45rem; }
@@ -461,15 +461,15 @@ document.addEventListener('submit',function(e){var f=e.target;if(f&&FR.test(f.ac
         <form id="m-form" class="mform" action="https://docs.google.com/forms/d/e/1FAIpQLSd6ur0OILLTFKxpcYEiJ7SotQF8-nMuBnASbO-XkWKCK9_oFg/formResponse" method="post" target="m-sink">
           <label class="f">姓名<input type="text" required autocomplete="name" name="entry.1632618831" /></label>
           <label class="f">電話<input type="tel" required inputmode="tel" autocomplete="tel" name="entry.2030024951" /></label>
-          <label class="f">縣市／區域<input type="text" required placeholder="例：高雄市大社區" autocomplete="address-level2" name="entry.734794520" /></label>
+          <label class="f">縣市<select required name="entry.734794520"><option value="">請選擇縣市</option><option value="基隆市">基隆市</option><option value="台北市">台北市</option><option value="新北市">新北市</option><option value="桃園市">桃園市</option><option value="新竹市">新竹市</option><option value="新竹縣">新竹縣</option><option value="苗栗縣">苗栗縣</option><option value="台中市">台中市</option><option value="彰化縣">彰化縣</option><option value="南投縣">南投縣</option><option value="雲林縣">雲林縣</option><option value="嘉義市">嘉義市</option><option value="嘉義縣">嘉義縣</option><option value="台南市">台南市</option><option value="高雄市">高雄市</option><option value="屏東縣">屏東縣</option><option value="宜蘭縣">宜蘭縣</option><option value="花蓮縣">花蓮縣</option><option value="台東縣">台東縣</option><option value="澎湖縣">澎湖縣</option><option value="金門縣">金門縣</option><option value="連江縣">連江縣</option></select></label>
           <label class="f">電梯廠牌（不知道可以空白）<input type="text" id="m-brand" placeholder="例：電梯門上或按鈕旁寫的牌子" /></label>
           <fieldset>
             <legend>現在需要</legend>
             <div class="opts">
-              <label><input type="radio" name="m-need" value="定期保養" />定期保養</label>
-              <label><input type="radio" name="m-need" value="故障維修" />故障維修</label>
-              <label><input type="radio" name="m-need" value="想換保養廠商" />想換保養廠商</label>
-              <label><input type="radio" name="m-need" value="其他" />其他</label>
+              <label><input type="radio" required name="m-need" value="定期保養" />定期保養</label>
+              <label><input type="radio" required name="m-need" value="故障維修" />故障維修</label>
+              <label><input type="radio" required name="m-need" value="想換保養廠商" />想換保養廠商</label>
+              <label><input type="radio" required name="m-need" value="其他" />其他</label>
             </div>
           </fieldset>
           <label class="f">電梯幾樓到幾樓<input type="text" required placeholder="例：1到4樓" name="entry.1149877322" /></label>
@@ -485,7 +485,8 @@ document.addEventListener('submit',function(e){var f=e.target;if(f&&FR.test(f.ac
             <legend>你從哪裡看到啟揚</legend>
             <div class="opts">
               <label><input type="radio" required name="entry.906323932" value="官方網站" />官方網站</label>
-              <label><input type="radio" required name="entry.906323932" value="臉書" />臉書</label>
+              <label><input type="radio" required name="entry.906323932" value="臉書廣告影片" />臉書廣告影片</label>
+              <label><input type="radio" required name="entry.906323932" value="臉書粉專" />臉書粉專</label>
               <label><input type="radio" required name="entry.906323932" value="Instagram" />Instagram</label>
               <label><input type="radio" required name="entry.906323932" value="Google" />Google</label>
               <label><input type="radio" required name="entry.906323932" value="親友介紹" />親友介紹</label>
@@ -514,7 +515,7 @@ document.addEventListener('submit',function(e){var f=e.target;if(f&&FR.test(f.ac
           <p style="margin-top:.8rem;">我們會打電話給你，約師傅到府看電梯。</p>
           <p style="margin-top:.5rem;color:var(--steel);">急著處理可以直接打 <a href="tel:+88673538504">07-353-8504</a>。</p>
         </div>
-        <script>(function(){var f=document.getElementById("m-form"),k=document.getElementById("m-thanks");if(!f||!k)return;f.addEventListener("submit",function(){var b=(document.getElementById("m-brand").value||"").trim(),n=f.querySelector("input[name=m-need]:checked"),c=f.querySelector("input[name=m-time]:checked");document.getElementById("m-note").value="【保養】廠牌："+(b||"不知道")+"｜需要："+(n?n.value:"未選")+"｜方便接電話："+(c?c.value:"未選")+"｜網站保養表單";var d=0;function show(){if(d)return;d=1;f.hidden=true;k.hidden=false;k.focus();k.scrollIntoView({block:"center"});}document.querySelector("iframe[name=m-sink]").addEventListener("load",show,{once:true});setTimeout(show,2500);});})();</script>
+        <script>(function(){var f=document.getElementById("m-form"),k=document.getElementById("m-thanks");if(!f||!k)return;function p(el){if(!el)return;function c(){var v=el.value.replace(/[\uFF10-\uFF19]/g,function(x){return String.fromCharCode(x.charCodeAt(0)-65248);}).split(/[#\uFF03]|\u8f49|\u5206\u6a5f|ext/i)[0].replace(/^\s*[+\uFF0B]?886[-\s]*(\(0\))?0?/,"0").replace(/\D/g,"");el.setCustomValidity(!el.value||/^09\d{8}$/.test(v)||/^0[2-8]\d{7,8}$/.test(v)?"":"電話位數不對，請再看一次。手機 10 碼，市話要加區碼，例如 07-3538504");}el.addEventListener("input",c);el.addEventListener("change",c);c();}p(f.querySelector("input[type=tel]"));f.addEventListener("submit",function(e){if(f.dataset.sent){e.preventDefault();return;}f.dataset.sent="1";var s=f.querySelector("button[type=submit]");if(s){setTimeout(function(){s.disabled=true;s.textContent="送出中…";},0);}var b=(document.getElementById("m-brand").value||"").trim(),n=f.querySelector("input[name=m-need]:checked"),c=f.querySelector("input[name=m-time]:checked");document.getElementById("m-note").value="【保養】廠牌："+(b||"不知道")+"｜需要："+(n?n.value:"未選")+"｜方便接電話："+(c?c.value:"未選")+"｜網站保養表單";var d=0;function show(){if(d)return;d=1;f.hidden=true;k.hidden=false;k.focus();k.scrollIntoView({block:"center"});}document.querySelector("iframe[name=m-sink]").addEventListener("load",show,{once:true});setTimeout(show,2500);});})();</script>
       </div>
     </section>
 
